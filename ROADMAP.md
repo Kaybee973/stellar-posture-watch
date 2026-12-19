@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-18T06:23Z (test: pin main, ROOT, _strip_fences and status_line boundary behaviour, 9.118-9.121)
+Last updated: 2026-12-19T14:00Z (document scripts and validate roadmap identities and timestamps)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -666,7 +666,7 @@ it is why this repository's value right now is the plumbing rather than the find
   as `escape()` already did). Removed either fix and the cases that cover it fail; the state
   marker decodes unchanged under every case. `render_report.py` moves, so the owner's review is
   required per section 8 of the issue. Issue: #24.
-- [ ] **9.6** The Scorecard gaps this repository can close. Added 2026-11-05 from 2.8's own
+Original scope for **9.6** (completed below): The Scorecard gaps this repository can close. Added 2026-11-05 from 2.8's own
   reading, which named four checks and left them as numbers: `Pinned-Dependencies` 6 for the
   unpinned `pip install -r` line in `ci.yml`, `Dependency-Update-Tool` for no
   `.github/dependabot.yml`, `SAST` 0 for no analyzer, and `Fuzzing` 0 for a renderer that parses
@@ -773,7 +773,7 @@ it is why this repository's value right now is the plumbing rather than the find
 - [x] **9.43** Refuse a config path that resolves outside the workspace. Done-when: `check_config_path()` resolves the candidate once and refuses a result outside `Path.cwd()` naming both paths, so a committed symlink at the default config name no longer reaches Gauge; a link pointing inside still passes, a dangling link says `cannot be resolved` rather than `does not exist`, the absolute and `..` refusals are unchanged, what is handed on is the canonical target kept relative to the workspace so every refusal still names the file the operator wrote, and `tests/test_validate_config_symlink.py` covers escape, inside, nested climb, dangling, plain missing and a directory link, skipping where `os.symlink` is unavailable. **Issue:** #69.
 - [x] **9.44** Refuse bidi and zero-width characters in `title` and `issue-label`. Done-when: `check_text_input()` rejects Unicode categories Cc and Cf outside ASCII through `invisible_character()`, naming the code point and its Unicode name, an accented Latin or non-Latin title still passes, the ASCII newline message is untouched, `tests/test_validate_unicode_controls.py` is a table over U+202E, U+200B, U+200D and U+2066 plus U+0085, and the hostile-strings fixture body renders to the sha256 it rendered before this change, which is what proves `render_report.escape()`'s deliberate zero-width break did not move. **Issue:** #71.
 - [x] **9.45** Guard the CI matrix 9.34 shipped. Done-when: `tests/test_ci_matrix.py` reads `.github/workflows/ci.yml` as text, with no YAML dependency, and refuses a matrix that drops 3.11 or 3.12, a `setup-python` that stops reading `matrix.python-version`, a suite or interpreter step that runs more than once per leg, a job name that stops mapping the 3.11 leg to exactly `ci / python` (the name ruleset 26515104 requires), a dev-tools install that stops reading `requirements-dev.txt`, a removed lint or type step, and a moved pin in `requirements-dev.txt`. `tests/test_workflows_python_matrix.py`, added by 9.34, stays as it is. **Issue:** #72.
-- [x] **9.47** Focused per-value tests for the boolean input refusal. Done-when:
+- [x] **9.122** Focused per-value tests for the boolean input refusal. Done-when:
   `tests/test_action_boolean_inputs.py` proves each concrete rejected value — `True`, `yes`, `1` —
   individually for all three boolean flags (`break-build`, `dry-run`, `update-on-no-change`), and
   proves `true` and `false` are accepted, so a check that guards only one spelling cannot slip
@@ -1104,6 +1104,11 @@ it is why this repository's value right now is the plumbing rather than the find
   representative changed and unchanged dogfood postures. Production code, escaping, and the hidden
   state comment are unchanged. **Issue:** #249.
 
+- [x] **9.123** List all shipped scripts with descriptions in the README schematic; test the list against disk (#128).
+- [x] **9.124** Replace the uninstalled YAML parser hint with the isolated stdlib action checker and test documented imports (#130).
+- [x] **9.125** Refuse duplicate task ids with both line numbers before counting progress (#132); retain the original 9.6 scope as historical context and give the boolean-input task its own id 9.122.
+- [x] **9.126** Validate exactly one Last updated line with a real UTC minute and a nonempty reason using a standalone stdlib script (#133).
+
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1169,7 +1174,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 122 | 123 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 126 | 126 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1178,6 +1183,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.122. | 9.123, 9.124, 9.125, 9.126 |
 | 2026-12-18T06:23Z | Add focused boundary unit tests for `check_action.main` (#204), `lock_dev_requirements.ROOT` (#205), `render_report._strip_fences` (#239), and `render_report.status_line` (#249) across four stdlib-only test modules (`tests/test_scripts_check_actionpy_main.py`, `tests/test_scripts_lock_dev_requirementspy_root.py`, `tests/test_scripts_render_reportpy__strip_fences.py`, `tests/test_scripts_render_reportpy_status_line.py`), adding 33 test cases without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.118, 9.119, 9.120, 9.121 |
 | 2026-12-17T13:21Z | Add focused boundary unit tests for `render_report.encode_state` (#238) pinning empty and zero-budget inputs, the count and character budget edges, fingerprint ordering, hostile non-ASCII messages and `decode_state` round-trips, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.117 |
 | 2026-12-17T13:19Z | Add focused boundary unit tests for `render_report.split_accepted` (#237) pinning empty input, exact-`True` acceptance, ignored non-dict entries, cross-account and cross-rule fingerprint matching, duplicate handling and non-mutation plus a representative fixture split, without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.116 |
